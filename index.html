@@ -1,0 +1,965 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Akshay &amp; Priyannadhana | Wedding Invitation</title>
+
+    <!-- WhatsApp & Social Media Link Preview -->
+    <meta property="og:title" content="Akshay & Priyannadhana | Wedding Invitation">
+    <meta property="og:description" content="Sunday, 20 December 2026 (5 Dhanu 1202) | Kollara Sree Bhadrakali Temple & Rahi Convention Centre">
+    <meta property="og:image" content="https://yourdomain.com/preview.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="800">
+    <meta property="og:image:height" content="800">
+    <meta property="og:url" content="https://yourdomain.com/">
+    <meta property="og:type" content="website">
+
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Montserrat:wght@300;400;500;600&family=Poppins:wght@400;500;600;700&family=Great+Vibes&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #faf6f2;
+            --brown-light: #f3ebe3;
+            --brown-accent: #9c7a65;
+            --brown-dark: #5c3d2e;
+            --brown-deep: #3e271c;
+            --gold-soft: #e6c89c;
+            --text-dark: #2c211b;
+            --text-muted: #6e5a4f;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-dark);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* Lock scroll while cover is active */
+        body.no-scroll {
+            overflow: hidden;
+            height: 100dvh;
+        }
+
+        /* =========================================
+           SHARED FULL-SCREEN PHOTO STAGE (SEAMLESS)
+           ========================================= */
+        .hero-photo-bg {
+            background-image: url('couple.jpg');
+            background-size: cover;
+            background-position: center center;
+            background-repeat: no-repeat;
+        }
+
+        /* 1. Front Cover Overlay */
+        #cover-overlay {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100dvh;
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-end;
+            text-align: center;
+            padding: 24px 16px 80px;
+            overflow: hidden;
+            transition: opacity 1.1s cubic-bezier(0.22, 1, 0.36, 1), visibility 1.1s ease;
+        }
+
+        #cover-overlay::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                to bottom,
+                rgba(24, 15, 10, 0.22) 0%,
+                rgba(24, 15, 10, 0.35) 55%,
+                rgba(24, 15, 10, 0.84) 100%
+            );
+            z-index: 1;
+        }
+
+        #cover-overlay.hidden {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        #cover-overlay.hidden .cover-content {
+            transform: translateY(-22px) scale(0.97);
+            opacity: 0;
+        }
+
+        /* Global Ambient Petal Layer (Main Page Subtle Overlay) */
+        #main-petal-layer {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100dvh;
+            pointer-events: none;
+            z-index: 900;
+            overflow: hidden;
+        }
+
+        /* Golden Falling Petals - Cover Screen */
+        .petal {
+            position: absolute;
+            top: -10%;
+            background: linear-gradient(135deg, #fff3b0, #e6be5a 55%, #b8860b);
+            border-radius: 150% 0 150% 0;
+            opacity: 0.88;
+            pointer-events: none;
+            z-index: 2;
+            box-shadow: 0 2px 8px rgba(230, 190, 90, 0.35);
+            animation: fall linear infinite;
+        }
+
+        /* Subtle Low-Opacity Golden Petals - Main Page */
+        .petal-subtle {
+            position: absolute;
+            top: -10%;
+            background: linear-gradient(135deg, #fff3b0, #e6be5a 55%, #b8860b);
+            border-radius: 150% 0 150% 0;
+            opacity: 0.32;
+            pointer-events: none;
+            animation: fallSubtle linear infinite;
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(0) rotate(0deg) translateX(0px);
+                opacity: 0.9;
+            }
+            50% {
+                transform: translateY(55vh) rotate(180deg) translateX(25px);
+            }
+            100% {
+                transform: translateY(115vh) rotate(360deg) translateX(-15px);
+                opacity: 0.1;
+            }
+        }
+
+        @keyframes fallSubtle {
+            0% {
+                transform: translateY(0) rotate(0deg) translateX(0px);
+                opacity: 0.34;
+            }
+            50% {
+                transform: translateY(55vh) rotate(180deg) translateX(22px);
+                opacity: 0.28;
+            }
+            100% {
+                transform: translateY(115vh) rotate(360deg) translateX(-15px);
+                opacity: 0.05;
+            }
+        }
+
+        .cover-content {
+            position: relative;
+            z-index: 3;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 100%;
+            max-width: 540px;
+            transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.8s ease;
+        }
+
+        /* Starting Smooth Fade-In + Gentle Float for PNG Logo */
+        .cover-logo {
+            width: 86%;
+            max-width: 340px;
+            height: auto;
+            margin-bottom: 10px;
+            opacity: 0;
+            filter: brightness(0) invert(1) sepia(0.18) saturate(1.35) brightness(0.96);
+            animation: logoFadeIn 1.4s cubic-bezier(0.22, 1, 0.36, 1) 0.2s forwards,
+                       float 3.5s ease-in-out 1.6s infinite;
+        }
+
+        @keyframes logoFadeIn {
+            0% {
+                opacity: 0;
+                transform: translateY(18px) scale(0.95);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-5px); }
+        }
+
+        /* Sleek Open Button with Staggered Fade-In */
+        .open-btn {
+            background: rgba(255, 255, 255, 0.16);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            color: #faf6f0;
+            border: 1px solid rgba(250, 246, 240, 0.75);
+            padding: 10px 24px;
+            font-size: 0.78rem;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 500;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+            opacity: 0;
+            animation: btnFadeIn 1.1s cubic-bezier(0.22, 1, 0.36, 1) 0.75s forwards;
+            transition: background 0.3s ease, color 0.3s ease, transform 0.3s ease;
+        }
+
+        @keyframes btnFadeIn {
+            0% {
+                opacity: 0;
+                transform: translateY(12px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .open-btn:hover {
+            background: #faf6f0;
+            color: var(--brown-dark);
+            transform: scale(1.03);
+        }
+
+        /* 2. Full-Screen Hero Section */
+        .hero-fullscreen {
+            position: relative;
+            width: 100%;
+            height: 100vh;
+            height: 100dvh;
+            min-height: 100dvh;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            align-items: center;
+            text-align: center;
+            padding: 40px 20px 55px;
+            color: #ffffff;
+            overflow: hidden;
+            transform: scale(1);
+            transition: transform 1.6s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        body.no-scroll .hero-fullscreen {
+            transform: scale(1.05);
+        }
+
+        .hero-fullscreen::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                to bottom,
+                rgba(24, 15, 10, 0.15) 0%,
+                rgba(24, 15, 10, 0.35) 50%,
+                rgba(24, 15, 10, 0.86) 100%
+            );
+            z-index: 1;
+        }
+
+        .hero-inner {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            max-width: 720px;
+            opacity: 1;
+            transform: translateY(0);
+            transition: transform 1.1s cubic-bezier(0.22, 1, 0.36, 1) 0.25s,
+                        opacity 1.1s ease 0.25s;
+        }
+
+        body.no-scroll .hero-inner {
+            opacity: 0;
+            transform: translateY(24px);
+        }
+
+        .subtitle {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 8px;
+        }
+
+        .couple-names {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(2.5rem, 7vw, 4.2rem);
+            font-weight: 700;
+            color: #ffffff;
+            line-height: 1.15;
+            margin: 10px 0;
+            text-shadow: 0 4px 20px rgba(0, 0, 0, 0.45);
+        }
+
+        .couple-names span {
+            display: block;
+            font-family: 'Great Vibes', cursive;
+            font-size: clamp(2.1rem, 5vw, 2.9rem);
+            color: var(--gold-soft);
+            font-weight: 400;
+            margin: 2px 0;
+        }
+
+        /* Countdown - Glassmorphic on Hero */
+        .countdown {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 22px;
+        }
+
+        .time-box {
+            background: rgba(44, 30, 22, 0.35);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            padding: 12px 16px;
+            border-radius: 14px;
+            min-width: 72px;
+            border: 1px solid rgba(230, 200, 156, 0.38);
+        }
+
+        .time-box h3 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #ffffff;
+            line-height: 1.2;
+        }
+
+        .time-box p {
+            font-size: 0.68rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: rgba(255, 255, 255, 0.85);
+            margin-top: 2px;
+        }
+
+        .scroll-hint {
+            margin-top: 26px;
+            font-size: 0.75rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, 0.82);
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(6px); }
+        }
+
+        /* =========================================
+           3. FULL-SCREEN COLLAGE & WORDINGS SECTION
+           ========================================= */
+        .collage-fullscreen {
+            position: relative;
+            width: 100%;
+            height: 100vh;
+            height: 100dvh;
+            min-height: 100dvh;
+            background-image: url('collage.jpg');
+            background-size: cover;
+            background-position: center center;
+            background-repeat: no-repeat;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            align-items: center;
+            text-align: center;
+            padding: 50px 24px 65px;
+            color: #ffffff;
+            overflow: hidden;
+        }
+
+        .collage-fullscreen::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                to bottom,
+                rgba(24, 15, 10, 0.15) 0%,
+                rgba(24, 15, 10, 0.32) 55%,
+                rgba(24, 15, 10, 0.88) 100%
+            );
+            z-index: 1;
+        }
+
+        .collage-inner {
+            position: relative;
+            z-index: 2;
+            max-width: 620px;
+            width: 100%;
+        }
+
+        .collage-script {
+            font-family: 'Great Vibes', cursive;
+            font-size: clamp(2.1rem, 5.5vw, 3rem);
+            color: var(--gold-soft);
+            margin-bottom: 8px;
+            text-shadow: 0 3px 14px rgba(0, 0, 0, 0.45);
+        }
+
+        .collage-quote {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(1.35rem, 4vw, 1.9rem);
+            font-style: italic;
+            font-weight: 500;
+            line-height: 1.45;
+            color: #faf6f0;
+            text-shadow: 0 3px 16px rgba(0, 0, 0, 0.55);
+        }
+
+        .collage-divider {
+            width: 60px;
+            height: 1px;
+            background: rgba(230, 200, 156, 0.7);
+            margin: 18px auto 0;
+        }
+
+        /* Music Control */
+        .music-btn {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: var(--brown-dark);
+            color: white;
+            border: 1px solid rgba(230, 200, 156, 0.45);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            cursor: pointer;
+            z-index: 1000;
+            font-size: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Main Container for Below-the-Fold Cards */
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 35px 20px 30px;
+        }
+
+        /* Invitation Details Card */
+        .card {
+            background: #ffffff;
+            padding: 40px 25px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 10px 40px rgba(92, 61, 46, 0.1);
+            margin-bottom: 15px;
+            border: 1px solid #eaded2;
+        }
+
+        .invite-heading {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            color: var(--brown-dark);
+            margin-bottom: 8px;
+        }
+
+        .person-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.85rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            color: var(--text-dark);
+        }
+
+        .parents-sub {
+            font-size: 0.92rem;
+            font-weight: 500;
+            color: var(--text-dark);
+            margin-top: 4px;
+        }
+
+        .address {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-bottom: 12px;
+        }
+
+        .divider {
+            width: 80px;
+            height: 1px;
+            background: var(--brown-accent);
+            margin: 22px auto;
+        }
+
+        .event-box {
+            background: var(--brown-light);
+            padding: 25px;
+            border-radius: 15px;
+            margin: 25px 0;
+            border: 1px solid #e6d8ca;
+        }
+
+        .event-day {
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 600;
+            letter-spacing: 2.5px;
+            color: var(--text-muted);
+            margin-bottom: 4px;
+        }
+
+        .event-date {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.35rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            color: var(--brown-dark);
+        }
+
+        .event-malayalam-date {
+            font-size: 0.92rem;
+            font-weight: 500;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+
+        .event-time {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+            font-weight: 500;
+            color: var(--text-dark);
+            margin: 8px 0 14px;
+        }
+
+        .venue-name {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            font-style: italic;
+            color: var(--brown-deep);
+            margin-top: 6px;
+        }
+
+        .map-btn {
+            display: inline-block;
+            margin-top: 12px;
+            padding: 10px 24px;
+            background: var(--brown-dark);
+            color: white;
+            text-decoration: none;
+            border-radius: 25px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            letter-spacing: 1px;
+            transition: background 0.3s ease;
+        }
+
+        .map-btn:hover {
+            background: var(--brown-deep);
+        }
+
+        .signoff-names {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.35rem;
+            font-weight: 700;
+            font-style: italic;
+            color: var(--brown-dark);
+            letter-spacing: 0.5px;
+            margin-top: 6px;
+            margin-bottom: 14px;
+        }
+
+        .rsvp-links {
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.95rem;
+            margin-top: 10px;
+        }
+
+        .rsvp-links a {
+            color: var(--brown-dark);
+            text-decoration: none;
+            font-weight: 600;
+            margin: 0 6px;
+        }
+
+        /* =========================================
+           4. SINGLE-IMAGE PING-PONG PANORAMA GALLERY
+           ========================================= */
+        .panorama-section {
+            position: relative;
+            width: 100%;
+            height: 100vh;
+            height: 100dvh;
+            overflow: hidden;
+            background: #180f0a;
+        }
+
+        .panorama-section::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                to bottom,
+                rgba(24, 15, 10, 0.78) 0%,
+                rgba(24, 15, 10, 0.12) 34%,
+                rgba(24, 15, 10, 0.08) 70%,
+                rgba(24, 15, 10, 0.78) 100%
+            );
+            z-index: 2;
+            pointer-events: none;
+        }
+
+        .panorama-header {
+            position: absolute;
+            top: 34px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+            max-width: 600px;
+            text-align: center;
+            z-index: 3;
+            pointer-events: none;
+            padding: 0 22px;
+        }
+
+        .panorama-header .tag {
+            font-size: 0.72rem;
+            letter-spacing: 3.5px;
+            text-transform: uppercase;
+            color: var(--gold-soft);
+            margin-bottom: 4px;
+        }
+
+        .panorama-header h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(2rem, 5.5vw, 2.8rem);
+            font-weight: 700;
+            color: #faf6f0;
+            line-height: 1.15;
+            text-shadow: 0 3px 15px rgba(0, 0, 0, 0.65);
+        }
+
+        .panorama-header .sub-quote {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(1.08rem, 3.4vw, 1.35rem);
+            font-style: italic;
+            font-weight: 500;
+            color: rgba(250, 246, 240, 0.92);
+            margin-top: 8px;
+            line-height: 1.4;
+            text-shadow: 0 2px 12px rgba(0, 0, 0, 0.7);
+        }
+
+        .panorama-track {
+            display: flex;
+            width: max-content;
+            height: 100%;
+            will-change: transform;
+            animation: pingPongPan 22s ease-in-out infinite alternate;
+        }
+
+        /* Pause gently if user holds/hovers on photo */
+        .panorama-section:hover .panorama-track,
+        .panorama-section:active .panorama-track {
+            animation-play-state: paused;
+        }
+
+        .panorama-track img {
+            height: 100%;
+            width: auto;
+            max-width: none;
+            flex-shrink: 0;
+            display: block;
+            object-fit: cover;
+        }
+
+        /* Moves smoothly from left edge to right edge of gallery-strip.jpg and back */
+        @keyframes pingPongPan {
+            0%, 4% {
+                transform: translate3d(0, 0, 0);
+            }
+            96%, 100% {
+                transform: translate3d(calc(-100% + 100vw), 0, 0);
+            }
+        }
+
+        .panorama-footer {
+            position: absolute;
+            bottom: 28px;
+            left: 0;
+            width: 100%;
+            text-align: center;
+            z-index: 3;
+            pointer-events: none;
+            padding: 0 20px;
+        }
+
+        .panorama-footer p {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.2rem;
+            font-style: italic;
+            color: rgba(250, 246, 240, 0.88);
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.6);
+        }
+
+        @media (max-width: 600px) {
+            #cover-overlay { padding-bottom: 72px; }
+            .cover-logo { width: 86%; max-width: 290px; margin-bottom: 8px; }
+            .person-title { font-size: 1.55rem; }
+            .countdown { gap: 8px; }
+            .time-box { min-width: 64px; padding: 10px 8px; }
+            .time-box h3 { font-size: 1.3rem; }
+            .event-date { font-size: 1.15rem; }
+            .panorama-track { animation-duration: 18s; }
+        }
+    </style>
+</head>
+<body class="no-scroll">
+
+    <!-- Background Music -->
+    <audio id="bg-music" loop preload="auto">
+        <source src="song.mp3" type="audio/mpeg">
+    </audio>
+
+    <button class="music-btn" id="music-toggle" title="Play/Pause Music">🎵</button>
+
+    <!-- Subtle Low-Opacity Golden Petals Overlay for Main Page -->
+    <div id="main-petal-layer"></div>
+
+    <!-- 1. Full-Screen Cover Overlay -->
+    <div id="cover-overlay" class="hero-photo-bg">
+        <div class="cover-content">
+            <img src="logo.png" alt="Akshay & Priyannadhana" class="cover-logo">
+            <button class="open-btn" id="open-invitation">View Invitation</button>
+        </div>
+    </div>
+
+    <!-- 2. Full-Screen Hero Section -->
+    <section class="hero-fullscreen hero-photo-bg">
+        <div class="hero-inner">
+            <p class="subtitle">We Are Getting Married</p>
+            <h1 class="couple-names">
+                AKSHAY
+                <span>&amp;</span>
+                PRIYANNADHANA
+            </h1>
+
+            <!-- Countdown -->
+            <div class="countdown" id="countdown">
+                <div class="time-box"><h3 id="days">00</h3><p>Days</p></div>
+                <div class="time-box"><h3 id="hours">00</h3><p>Hours</p></div>
+                <div class="time-box"><h3 id="minutes">00</h3><p>Mins</p></div>
+                <div class="time-box"><h3 id="seconds">00</h3><p>Secs</p></div>
+            </div>
+
+            <p class="scroll-hint">Scroll Down ↓</p>
+        </div>
+    </section>
+
+    <!-- 3. Full-Screen Collage Section -->
+    <section class="collage-fullscreen">
+        <div class="collage-inner">
+            <p class="collage-script">Forever Begins Here</p>
+            <p class="collage-quote">
+                “Two souls with but a single thought, two hearts that beat as one — stepping into a lifetime of love, laughter, and togetherness.”
+            </p>
+            <div class="collage-divider"></div>
+        </div>
+    </section>
+
+    <!-- Main Invitation Content Details Section -->
+    <div class="container">
+
+        <!-- Details Section -->
+        <section class="card">
+            <h2 class="invite-heading">WEDDING INVITATION</h2>
+            <p class="parents-sub" style="font-weight: 600; color: var(--brown-dark);">Mr. Sunil V.B. &amp; Mrs. Preetha Sunil</p>
+            <p class="address" style="margin-bottom: 4px;">Vellanchery House, Edamuttam, Thrissur</p>
+            <p class="address">Mob: 8086860282</p>
+
+            <div class="divider"></div>
+
+            <p style="font-size: 0.95rem; margin-bottom: 12px;">
+                Cordially invite your gracious presence and blessings on the auspicious occasion of the wedding of our son
+            </p>
+
+            <h3 class="person-title">AKSHAY</h3>
+
+            <p style="font-family: 'Great Vibes', cursive; font-size: 1.9rem; color: var(--brown-accent); margin: 6px 0;">with</p>
+
+            <h3 class="person-title">PRIYANNADHANA</h3>
+            <p class="parents-sub">(D/o Mr. Vinod K.V. &amp; Mrs. Remya Vinod)</p>
+            <p class="address">Kollara House, Edamuttam, Thrissur</p>
+
+            <div class="event-box">
+                <p class="event-day">SUNDAY</p>
+                <p class="event-date">20 DECEMBER 2026</p>
+                <p class="event-malayalam-date">(5 Dhanu 1202)</p>
+
+                <div class="divider" style="margin: 18px auto;"></div>
+
+                <p style="font-size: 0.85rem; text-transform: uppercase; letter-spacing: 2px; color: var(--text-muted);">Thalikkettu</p>
+                <h3 class="venue-name">KOLLARA SREE BHADRAKALI TEMPLE</h3>
+                <p class="event-time" style="margin-bottom: 6px;">Time: 8.30 a.m. – 9.00 a.m.</p>
+                <a href="https://maps.google.com/?q=Kollara+Sree+Bhadrakali+Temple+Edamuttam+Thrissur" target="_blank" class="map-btn">📍 Temple Location on Map</a>
+
+                <div class="divider" style="margin: 20px auto;"></div>
+
+                <p style="font-size: 0.85rem; text-transform: uppercase; letter-spacing: 2px; color: var(--text-muted);">Reception</p>
+                <h3 class="venue-name">RAHI CONVENTION CENTRE</h3>
+                <p class="address" style="margin-bottom: 4px;">Pullinchodu, Edathiruthy</p>
+                <p class="event-time" style="margin-bottom: 6px;">Time: 11.00 a.m. – 2.00 p.m.</p>
+                <a href="https://maps.google.com/?q=Rahi+Convention+Centre+Pullinchodu+Edathiruthy" target="_blank" class="map-btn">📍 Reception Location on Map</a>
+            </div>
+
+            <p style="font-style: italic; color: var(--text-muted);">Sharing the happiness:</p>
+            <p class="signoff-names">Sruthy, Jijil Mohanan</p>
+
+            <div class="rsvp-links">
+                <strong>RSVP :</strong>
+                <a href="tel:8086860282">8086860282</a>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- 4. Single-Image Smooth Ping-Pong Gallery ("Cherished Moments" + Sub-Quote) -->
+    <section class="panorama-section">
+        <div class="panorama-header">
+            <p class="tag">Our Gallery</p>
+            <h2>Cherished Moments</h2>
+            <p class="sub-quote">“Every glance, every smile, a timeless chapter of our love story.”</p>
+        </div>
+
+        <div class="panorama-track">
+            <img src="gallery-strip.jpg" alt="Cherished Moments">
+        </div>
+
+        <div class="panorama-footer">
+            <p>Akshay &amp; Priyannadhana • 20.12.2026</p>
+        </div>
+    </section>
+
+    <script>
+        // Music & Overlay Handling
+        const overlay = document.getElementById('cover-overlay');
+        const mainPetalLayer = document.getElementById('main-petal-layer');
+        const openBtn = document.getElementById('open-invitation');
+        const music = document.getElementById('bg-music');
+        const musicToggle = document.getElementById('music-toggle');
+        let isPlaying = false;
+
+        // 1. Cover Screen Golden Petals (Rich)
+        let coverPetalInterval;
+        function createCoverPetal() {
+            if (overlay.classList.contains('hidden')) return;
+            const petal = document.createElement('div');
+            petal.classList.add('petal');
+
+            const size = Math.random() * 10 + 8 + 'px';
+            petal.style.width = size;
+            petal.style.height = size;
+            petal.style.left = Math.random() * 100 + 'vw';
+            petal.style.animationDuration = Math.random() * 4 + 4 + 's';
+
+            overlay.appendChild(petal);
+
+            setTimeout(() => {
+                petal.remove();
+            }, 8000);
+        }
+
+        for (let i = 0; i < 8; i++) {
+            setTimeout(createCoverPetal, i * 250);
+        }
+        coverPetalInterval = setInterval(createCoverPetal, 350);
+
+        // 2. Main Page Subtle Golden Petals
+        function createSubtlePetal() {
+            const petal = document.createElement('div');
+            petal.classList.add('petal-subtle');
+
+            const size = Math.random() * 8 + 7 + 'px';
+            petal.style.width = size;
+            petal.style.height = size;
+            petal.style.left = Math.random() * 100 + 'vw';
+            petal.style.animationDuration = Math.random() * 5 + 6 + 's';
+
+            mainPetalLayer.appendChild(petal);
+
+            setTimeout(() => {
+                petal.remove();
+            }, 11000);
+        }
+
+        // Open Invitation Click
+        openBtn.addEventListener('click', () => {
+            overlay.classList.add('hidden');
+            document.body.classList.remove('no-scroll');
+            clearInterval(coverPetalInterval);
+
+            for (let i = 0; i < 4; i++) {
+                setTimeout(createSubtlePetal, i * 500);
+            }
+            setInterval(createSubtlePetal, 900);
+
+            music.play().then(() => {
+                isPlaying = true;
+                musicToggle.textContent = '🔊';
+            }).catch(err => {
+                console.log("Audio autoplay prevented:", err);
+            });
+        });
+
+        musicToggle.addEventListener('click', () => {
+            if (isPlaying) {
+                music.pause();
+                musicToggle.textContent = '🔇';
+            } else {
+                music.play();
+                musicToggle.textContent = '🔊';
+            }
+            isPlaying = !isPlaying;
+        });
+
+        // Countdown Timer to Dec 20, 2026 8:30 AM (Thalikkettu)
+        const weddingDate = new Date("December 20, 2026 08:30:00").getTime();
+
+        const timer = setInterval(() => {
+            const now = new Date().getTime();
+            const distance = weddingDate - now;
+
+            if (distance < 0) {
+                clearInterval(timer);
+                document.getElementById("countdown").innerHTML = "<p style='font-family:Poppins,sans-serif; font-weight:600; color:#ffffff;'>Happily Married!</p>";
+                return;
+            }
+
+            document.getElementById("days").innerText = Math.floor(distance / (1000 * 60 * 60 * 24));
+            document.getElementById("hours").innerText = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            document.getElementById("minutes").innerText = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            document.getElementById("seconds").innerText = Math.floor((distance % (1000 * 60)) / 1000);
+        }, 1000);
+    </script>
+</body>
+</html>
+```[cite: 1]
